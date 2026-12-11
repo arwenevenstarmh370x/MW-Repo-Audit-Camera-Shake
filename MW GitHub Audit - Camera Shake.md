@@ -210,9 +210,9 @@ An audit of an untrusted codebase cannot rely solely on executing the author's o
    - **Signed vs. Unsigned Gradient Casting (Variant A vs. Variant B):** Reconstructed both of the repository's mathematical table variants—Variant A (which casts negative 13-bit signed integers into unsigned 32-bit integers via $+2^{32}$ prior to normalization, attributed by the repository author without independent verification to pre-June 2014 After Effects) and Variant B (the signed table without the $+2^{32}$ cast).
    - **3D Coordinate Smoothstep Mapping:** Evaluated the repository-supplied 1D smoothstep curve ($3t^2 - 2t^3$) across the spatial coordinate mapping:
 
-     $$
-     x = f \cdot (t + 0.761234) + S \cdot 0.5123, \quad y = S \cdot 0.3373 + 0.47512, \quad z = \frac{P}{7.3923} + 0.17312
-     $$
+     <img width="647" height="53" alt="Screenshot 2026-12-11 at 3 39 34 PM" src="https://github.com/user-attachments/assets/53f508f2-8849-4617-9152-45514523ba75" />
+
+
 
      at a nominal `23.976` fps (`24000 / 1001`) sampling cadence for the candidate axes (`12 Hz`, property `10`, seed `1` for vertical motion; `13 Hz`, property `11`, seed `2` for horizontal motion).
 
@@ -304,7 +304,8 @@ To test whether the repository-supplied deterministic LCG/smoothstep equation ac
 
 For Independent Verification of the audited repository and the claims proclaimed therein, testing the whole 3,282-Frame Video (3,282 frames total) is an imperative for this audit. Testing only the first `240` frames (the first `10` seconds) of the UAV video was done initially to match the exact 240-frame window used in the audited repo (`tools/measure_shake.py` and `data/measured_shake.csv`), providing a uniform baseline window across all control videos—including the full-length `FlightControl1 - normalized.mp4` (`730` frames total, `30.42` seconds). However, for a standalone cleanroom audit, running the blind Split-Half Hold-Out test across the entire 3,282-frame clip (`~136.7` seconds) alongside the full-length control recordings (`FlightControl1 - normalized.mp4` at 730 frames and `FlightControl2 - normalized.mp4` at 2,880 frames) is a major upgrade for three reasons:
 
-- **Increases Statistical Power by >13×:** Expanding from `239` frame steps (`119` vs. `120`) to `3,281` frame steps (`1,640` vs. `1,641`) eliminates short-window sample variance and narrows the random correlation noise floor by roughly √□<!-- Unrendered glyph in source PDF (Page 25) -->.
+- **Increases Statistical Power by >13×:** Expanding from `239` frame steps (`119` vs. `120`) to `3,281` frame steps (`1,640` vs. `1,641`) eliminates short-window sample variance and narrows the random correlation noise floor by roughly <img width="108" height="30" alt="Screenshot 2026-12-11 at 3 46 27 PM" src="https://github.com/user-attachments/assets/76e4fca4-3896-4150-949d-d57d3a373fba" />
+
 - **Tests Long-Horizon Phase Stability & Scene Cuts:** A 10-second window cannot detect whether the waveform drifts out of phase later in the clip, pauses during scene transitions/zooms, or tracks continuously across the full two-minute recording. (In fact, `CHANGES.md` notes that the repository's own `whole_clip.py` struggled on certain windows like frames `1200–1319`—ranking lag `36` at `7,230th` before adding a post-hoc `> 6` robust SD outlier filter.)
 - **Exposes Window-Dependent Vulnerabilities Without Post-Hoc Filters:** Running our unfiltered `NumPy` 2D FFT pipeline across the full `3,282` frames—both as a full-clip `1,640` vs. `1,641` blind hold-out and in rolling `120`-frame windows—will show objectively where the signal holds, where camera pans/zooms or compression artifacts degrade it, and whether any post-hoc outlier filtering was masking weak segments.
 
