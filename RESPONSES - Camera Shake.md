@@ -1,8 +1,53 @@
 # Technical Responses: MW Repo Audit \- Camera Shake
 
+### 1\. Mick West (x: @mickwest) Claim:
+
+```
+“It's a full fit to Adobe's code over at least the first 240 frames (where we have good measurements). You know this.“
+```
+
 &nbsp;
 
-1. ### Alex Boge (x: @alexboge) claim:
+### Technical Rebuttal
+
+Why This Claim Fails on the Facts:
+
+1. **You Cannot Independently Verify "Adobe's Code" Without Running the 2014 Binary:**  
+   1. By the repository's own admission (`README.md`), **no 2014 After Effects binary was ever executed**—its parameters were measured in a 2026 build (`AE 26.5`) and reconstructed in Python by AI agents (`Claude` and `Codex`) without any external human verification.  
+   2. Furthermore, the repository's own ExtendScript file (`aftereffects/dump_wiggle.jsx`, defining 4 rig layers) **does not match** its output dump (`aftereffects/wiggle_dump.txt`, containing 3 rig layers and missing `rig_top`). Calling a custom Python approximation "Adobe's code" requires trusting the author's unverified reverse-engineering claim.  
+2. **`r = +0.7999 / -0.7162` Is Not a "Full Fit":**  
+   1. Even if you accept his formula as an input, an unfiltered correlation of `r = +0.7999` (up-down) and `r = -0.7162` (left-right) over `frames 0–239` corresponds to r2≈64%r2≈64% and 51%51%—leaving **36% to 49% of the frame-to-frame step variance unexplained**, not a "full fit."  
+   2. The repository only achieved `0.99 / 0.94` or `0.93 / 0.83` after introducing hardcoded coordinate boxes (`tools/measure_shake.py`), Gaussian pre-blurring, and post-hoc tolerances widened after initial mismatches.  
+3. **"Where We Have Good Measurements" Is Circular Selection:**  
+   1. Restricting the claim to *"at least the first 240 frames (where we have good measurements)"* defines "good measurements" circularly as **the 10-second window where the curve fits**, while dismissing the rest of the `3,282`\-frame recording (`r = +0.4719 / -0.2665` on `0–1,488` at `24 fps`; `r = +0.0750 / -0.0224` in the second half) whenever the correlation breaks down.
+
+The repository's primary camera-shake measurement script (`tools/measure_shake.py`) is **strictly scene-dependent**, and this is addressed in my report. These fixed pixel coordinates represent an obvious experimental design flaw: the script only works on this particular scene in this particular video.
+
+### **Why the Repository's Methodology Is Scene-Dependent**
+
+In `tools/measure_shake.py`, the repository does not measure global camera motion across the frame. Instead, it hardcodes specific `1280×720` pixel boxes (`COLS 200..1092`, `ROWS 300..592`, and fixed brightness windows) tailored exclusively to the geometry of the airliner's horizontal wing edge (`wing_y`) and vertical nose edge (`nose_x` / `nose_x_robust`) during the opening 240 frames (`10` seconds).
+
+This creates three major methodological flaws:
+
+* **Non-Generalizable / Overfitted to One Scene Layout:** If you run `tools/measure_shake.py` on any other video (such as a tripod recording, handheld footage, or aerial video without a high-contrast airplane silhouette sitting in those exact pixel boxes), those hardcoded windows simply track arbitrary background texture or brightness transitions rather than true camera motion.  
+* **Measures Object \+ Camera Motion Together (Not Pure Camera Shake):** Because `wing_y` and `nose_x` track the edges of a moving aircraft silhouette against moving clouds—rather than stationary background reference points—any sub-pixel flight-path movement, roll/pitch change, or cloud-edge gradient shift inside those boxes is mixed directly into the "camera shake" measurement.  
+* **Breaks Down Whenever the Aircraft Moves Out of Those Boxes:** As soon as the camera pans, zooms, or tracks the aircraft away from its initial `frames 0–239` framing later in the video, those hardcoded pixel boxes lose the wing/nose edges. That is why `tools/measure_shake.py` only covers the first `240` frames (`data/measured_shake.csv`) and why the author had to switch to whole-frame phase correlation (`tools/test_other_video.py` / `whole_clip.py`) plus post-hoc outlier filters (`> 6` robust SDs) and drift detrending for the rest of the clip.
+
+### This Independent Analysis has already identified **coordinate-locked edge overfitting** in five places in the report:
+
+* **Purpose and Goal (Bullet 2):** Explicitly lists *"coordinate-locked edge overfitting"* as a core experimental vulnerability.  
+* **Stage 1 (`tools/measure_shake.py`):** Notes that it measures edge positions across the first `240` frames within *"hardcoded 1280×720 pixel regions (COLS 200..1092, ROWS 300..592, and fixed brightness boxes) tied to the disputed video's layout"*.  
+* **Methodological Limitations ("Coordinate-Locked Overfitting & Synthetic Warping"):** Explains that `tools/measure_shake.py` *"hardcodes 1280×720 pixel windows tied to one specific scene layout"*.  
+* **Three Key Insights From This Full-Clip Result (Section 3):** Lists *"hardcoded 1280×720 edge boxes (tools/measure\_shake.py)"* among the repository's post-hoc/scene-locked adjustments.  
+* **Bottom Line for Peer Review & Key Takeaways:** Reiterates *"coordinate-locked edge overfitting (tools/measure\_shake.py)"* as a primary reason the repository falls short of peer-review standards.
+
+### What is meant by *"Where We Have Good Measurements"*
+
+When the repo author says *"over at least the first 240 frames (where we have good measurements)"*, he is implicitly admitting that his primary edge tracker (`tools/measure_shake.py`) **only works when the airplane's wing and nose happen to sit inside his hardcoded `1280×720` pixel boxes during the opening 10 seconds**. A scene-dependent edge tracker that tracks a moving aircraft silhouette in fixed pixel boxes (rather than stationary background points) and breaks down as soon as the framing shifts is not a generalizable camera-shake instrument—and even in those 240 frames, an unfiltered whole-frame measurement leaves **36% to 49% of the step variance unexplained** (`r = +0.7999 / -0.7162`).
+
+&nbsp;
+
+### 2\. Alex Boge (x: @alexboge) claim:
 
 ```
 1. THE FUNDAMENTAL EXPERIMENTAL DESIGN ERROR
@@ -82,7 +127,7 @@ Everything else in your critique either misstates the tests, the findings or dod
 
 &nbsp;
 
-### 2\. Tony Adams (x: @adams\_at\_mh370) claim:
+### 3\. Tony Adams (x: @adams\_at\_mh370) claim:
 
 &nbsp;
 
@@ -103,7 +148,7 @@ Yes, Really\! Here is why your Side-by-Side "Shake Removed" Video Is Not Evidenc
 
 &nbsp;
 
-### 3\. Warren (x: @hometownbuffett) claim:
+### 4\. Warren (x: @hometownbuffett) claim:
 
 &nbsp;
 
