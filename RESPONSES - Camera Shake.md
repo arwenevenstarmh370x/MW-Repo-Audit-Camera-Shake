@@ -89,6 +89,58 @@ A localized 10-second curve alignment to a reverse-engineered formula neither pr
 
 &nbsp;
 
+### Mick West (x: @mickwest) Claim C:
+
+```
+“Well, it's now Dec 12. Various things happened.”
+```
+
+### Technical Rebuttal to Mick West Claim C:
+
+Following the publication of my December 11 audit (which evaluated the December 1, 2026 repository snapshot), the repository author added \`tools/plain\_phase.py\` and \`docs/RESPONSES.md\` (Entry 5, written by an AI agent: \*"An AI agent (Claude) made these runs and wrote this entry. No person has checked them"\*).
+
+### 1\. Independent Numerical Agreement & Core Concessions
+
+Exact Numerical Confirmation: Replicating my unfiltered whole-frame phase-correlation pipeline (\`tools/plain\_phase.py\`) confirmed my numbers to within \`0.02\` (\`r \= 0.797 / 0.710\` on frames \`0–239\`; \`0.153 / 0.081\` across all \`3,282\` frames; \`0.068 / 0.021\` in the second half).
+
+Seven Core Audit Findings Confirmed in \`docs/RESPONSES.md\`: Under **"What the audit gets right,"** the updated repository explicitly confirms that:
+
+1. No human outside the work has manually verified the repository, and no checks were blind;  
+2. The \`\> 6\` robust SD outlier filter was added after a failed GitHub CI run (and actually degrades plain whole-frame window counts when applied);  
+3. After Effects \`CC 12.2.1\` (January 2014\) has still not been executed (\`CHANGES.md\`: **"a run of CC 12.2.1 is still open"**), contradicting social-media claims of running the 2014 binary in a VM;  
+4. \`aftereffects/dump\_wiggle.jsx\` still has not been run and does not match \`wiggle\_dump.txt\`;  
+5. The waveform match **cannot** date the video, identify the rendering software, determine whether the underlying imagery is genuine footage or CGI, or establish pre-2016 chain of custody;  
+6. The extreme tail probabilities (\`1 in 10^47\`) are unverified formula extrapolations (**"assumed, not tested"**); and  
+7. &nbsp;Key tolerances and thresholds were adjusted after failed runs and external challenges.
+
+### 2\. Clarifications on Timeline & Remaining Evidentiary Boundaries
+
+* Commit-History Precision: As noted in Entry 5, the quadratic drift removal (\`flat\` in \`tools/common.py\`, applied to frames \`0–239\`) and the \`frame 1680\` cutoff in \`whole\_clip.py\` were present in the initial November 29–30 commits (\`a175630\` / \`15b6e98\`), whereas the \`\> 6\` robust SD outlier filter (\`ca44e4f\`) and widened comparison tolerances were added post-hoc after failing runs.  
+* Unexplained Variance & Breakdown Inside \`0–1488\`: Even when evaluating \`frames 0–1488\` at \`24.000\` fps (the file's nominal container rate, replacing the \`23.976\` fps rate used in the repository's own \`tools/common.py\`), unfiltered whole-frame correlations (\`r \= \+0.4719 / \-0.2665\` in my follow-up run; \`0.511 / 0.307\` in \`plain\_phase.py\`) leave **74% to 93% of the frame-to-frame step variance unexplained**, and fail to detect the pattern in \`frames 1320–1488\` ("**this measure does not find the wiggle there**").  
+* Provenance Remains Unestablished: Confirming a partial curve alignment to a reverse-engineered LCG/smoothstep equation on a \`2016/2019\` YouTube re-encode (\`SHA-256: f11499cc...07d251\`) still does not prove end-to-end After Effects authorship or exclude real-world physical, mechanical, or compression-pipeline mechanisms.
+
+### Documented Post Hoc Adjustments
+
+In \`docs/RESPONSES.md\` (Entry 5), the repository explicitly confirms that key thresholds, tolerances, and analytical parameters were modified after failing runs and external challenges (**"Changes after runs and challenges ... Right; \`../CHANGES.md\` lists each with its reason"**):
+
+&nbsp;
+
+| Parameter / Rule | Original Value / Approach | Adjusted Value / Approach | Documented Trigger & Date (CHANGES.md) |
+| :---- | :---- | :---- | :---- |
+| **Step Outlier Rejection (tools/whole\_clip.py)** | No step-size outlier rejection (15b6e98, Nov 30, 01:35 PT) | Excluded steps exceeding **6 robust SDs** (6 × 1.4826 × MAD) (ca44e4f, Nov 30, 03:23 PT) | Added after GitHub CI failed on tools/whole\_clip.py(2026-11-30, later), ranking start frame 36 at **7,230th** in window 1200–1319 |
+| **Cross-Computer Comparison Tolerance (tools/compare\_expected.py)** | 0.07 (and 0.08 in EXPECTED.md) | Widened to **0.12**(docs/EXPECTED.md/ METHOD.md: *"within about 0.1"*) | Widened after GitHub's run of commit 195b4f7failed twice (r \= 0.68vs. 0.78 expected in window 1080–1199) (2026-11-30) |
+| **Falsification / Pass Threshold (docs/RESPONSES.md, Entry 3\)** | Not pre-registered prior to initial test runs | Set to **0.8** (*"A test that could show us wrong"*) | Explicitly documented in CHANGES.md(2026-11-30) as *"our choice, made after the runs"* |
+| **Sampling Clock & Sub-Frame Delay (tools/fit\_wiggle.py / whole\_clip.py)** | 23.976 fps (24000/1001) at integer frame times (tools/common.py) | 24 fps with a **\+0.25-frame delay** fitted on frames 0–119 | Added after 23.976fps drifted off phase (\~0.001frame/frame) and lost lock after \~frame 720 (2026-11-29 / 2026-11-30 / 2026-12-11) |
+| **Information / Chance Bit Estimate (docs/INFORMATION.md / README.md)** | 414 & 230 bits (378 & 194 above chance); combined 490 bits / "at most about 1 in 10^47" | 199 & 201 bits (157 & 78 above chance); separate directions (79 & 52 bits for later windows; "about ... under this model") | Revised on 2026-11-30, evening(after WSAdvisor\_ post on X) and 2026-12-02 (after Pull Request 4 & five AI statistics reviews) |
+| **Verify Script Tolerances (aftereffects/verify\_wiggle.jsx)** | Version 1 (required file-write permissions; used 1001/24000 s) → Version 2 (showed "NEITHER" on CC 2015 due to 0.000027 offset vs. 0.00002 limit) | Version 3 (updated four comparison constants to 1/23.976s) | Revised across 2026-12-04 and 2026-12-05 after external runs on CS6 (11.0.4.2), CS5.5 (10.5.0.253), and CC 2015 (13.5.0.347); **CC 12.2.1 (Jan 2014\) remains unrun** (*"a run of CC 12.2.1 is still open"*) |
+| **Evaluated Clip Span (whole\_clip.py / plain\_phase.py)** | Full 3,282-frame MP4 (0–3281) | Restricted to **frames 0–1,488** (and 0–1,319 for 120-frame windows) | Applied after unfiltered full-clip correlation collapsed (r \= \+0.157 / \-0.076 full clip; r \= \+0.014 / \-0.013 in 1489–3281) (2026-12-11) |
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 ### 2\. Alex Boge (x: @alexboge) claim A:
 
 ```
