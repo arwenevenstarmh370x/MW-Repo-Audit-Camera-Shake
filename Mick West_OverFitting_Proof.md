@@ -1,6 +1,6 @@
 ## Methodological Critique: Overfitting, Selective Windowing, and Unverified Generator Tuning
 
-Presented as an objective forensic match, the curve-fitting pipeline used to claim an After Effects `wiggle()` signature relies on an extraordinary stack of post-hoc adjustments, selective data exclusions, and an unverified code modification. Rather than testing a locked, falsifiable hypothesis against raw video motion, the workflow systematically reshapes both the measured data and the synthetic generator until a high correlation coefficient ($r = 0.99$) is forced out of a narrow 10-second slice.
+Presented as an objective forensic match, the curve-fitting pipeline used to claim an After Effects `wiggle()` signature relies on an extraordinary stack of post-hoc adjustments, selective data exclusions, and an unverified code modification. Rather than testing a locked, falsifiable hypothesis against raw video motion, the workflow systematically reshapes both the measured data and the synthetic generator until a high correlation coefficient ($r = 0.99$) is forced out of a narrow 10-second slice. https://github.com/MickWest/MH370x-Camera-Shake/blob/main/docs/figures/wiggle_fit.png
 
 Key breaches of rigorous scientific and statistical standards include:
 
