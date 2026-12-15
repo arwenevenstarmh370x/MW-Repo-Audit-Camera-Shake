@@ -300,6 +300,78 @@ Three cleanroom facts put this into proper perspective:
 
 &nbsp;
 
+### Alex Boge (x: @Alexboge) Claim C:
+
+```
+“Well, @arwenevenstarr_, you closed my previous GitHub issue without responding to my six outstanding questions.
+While checking the closure, I discovered three additional documents you’d published accusing @MickWest of overfitting, manipulating the After Effects wiggle() algorithm and engaging in reverse-engineering deception.
+One of those documents was particularly interesting because you proposed your own experimental verification protocol.
+So we took you up on it.
+You might want to sit down.
+Under Section 7, Item 3 of your “Zero-Trust Verification Protocol,” you specifically recommended removing the Nyquist odd-even alternating component from both the measured video motion and the generated waveform, then recalculating the correlation.
+Presumably, this would expose the supposedly manufactured agreement between the two signals.
+We performed your experiment.
+Using the published historical Adobe CS5.5 and CS6 numerical outputs directly, we obtained the following correlations AFTER removing the alternating component.
+Vertical position: r = +0.98508
+Horizontal position: r = -0.91758
+Vertical frame displacement: r = +0.97362
+Horizontal frame displacement: r = -0.92608
+No Python-generated replacement waveform. No cross-axis blending. No fractional timing adjustment. No deleted frames.
+The alternating component accounted for approximately 9.77% of the detrended vertical position variance.
+Apparently, there’s still quite a bit of explaining to do.
+But we went further.
+Since you’ve repeatedly objected to the concentration of measurements within the opening ten seconds, we removed those ten seconds ENTIRELY and repeated the odd-even removal experiment using our independently measured frame displacements.
+Frames 240-1488.
+24.000 fps.
+Zero fractional timing adjustment.
+Zero outlier rejection.
+Zero drift correction.
+Zero cross-axis blending.
+All 1,248 frame steps retained.
+We evaluated every candidate starting offset.
+Vertical |r| = 0.435752
+FIRST out of 8,192
+Horizontal |r| = 0.291073
+FIRST out of 7,562
+And would you care to guess which starting offset independently ranked FIRST on both axes?
+Precisely the starting offset originally identified by Mick West.
+We also investigated your accusation that West deleted inconvenient frames to manufacture his headline correlation coefficients.
+We independently reproduced those calculations while retaining ALL 240 frames.
+Vertical: r = 0.988559
+Horizontal: r = 0.939515
+Which, when rounded, are precisely the originally published 0.989 and 0.940.
+Oops.
+We’ve published our complete methodology, executable Python source code, numerical measurements, sensitivity analyses, limitations and even the experimental conditions under which the results deteriorate.
+Everything is available for independent examination and reproduction.
+Our complete technical response:
+github.com/DrestinBlack/m…
+I’ve also opened Issue #2 directly on your GitHub repository, containing our findings and six specific questions for you to address.
+github.com/arwenevenstarm…
+You proposed the experiment.
+We performed it.
+The waveform alignment survived.
+Will you be responding to this one, Arwen, or simply marking it “Completed” as well?”
+```
+
+&nbsp;
+
+### Technical Rebuttal to Alex Boge Claim C:
+
+&nbsp;
+
+GitHubIssue \#2 and Odd-Even / Nyquist Removal Claims
+
+A third-party commenter (@alexboge) opened GitHub Issue \#2 (closed as out of scope) citing results from a separate repository (DrestinBlack) after running an odd-even (Nyquist) alternating-component removal test on frames 0-239 and frames 240-1,488, and reproducing r \= 0.988559 / 0.939515 on frames 0-239. None of these results alter the conclusions of my cleanroom audit of MickWest/MH370x-Camera-Shake (December 1, 2026 baseline, and December 13, 2026 changelog addendum):
+
+1. Scope of the Audit My repository is a cleanroom forensic audit of MickWest/MH370x-Camera-Shake (December 1, 2026 baseline), plus an addendum documenting the changes Mick West made in his December 13, 2026 repository snapshot. Auditing third-party repositories or conducting open-ended Q\&A threads in GitHub Issues is outside the scope of this work.  
+2. High Unexplained Variance Outside the Opening 10 Seconds (Frames 240-1,488) In the third-party test of frames 240-1,488 at 24.000 fps after removing the odd-even alternating component, the reported correlations are \|r\| \= 0.435752 (vertical) and \|r\| \= 0.291073 (horizontal). Squaring those correlation coefficients yields r-squared values of 0.190 and 0.085—meaning **81.0% to 91.5% of the frame-to-frame motion variance remains unexplained, even after discarding the entire second half of the 3,282-frame video** (frames 1,489-3,281). Ranking first out of roughly 8,000 candidate offsets due to a weak residual correlation does not explain the video's motion, and even West's own updated documentation (docs/RESPONSES.md, Entry 5\) confirms that plain whole-frame measurement fails to detect the pattern in frames 1,320-1,488.  
+3. Why 0.989 / 0.940 Occurs Only With Scene-Locked Coordinates and Detrending Reproducing r \= 0.988559 and 0.939515 on frames 0-239 *relies on the repository's scene-locked coordinate method* (measure\_shake.py, which hardcodes 1280x720 pixel boxes locked to the airplane's wing and nose in the opening layout) combined with quadratic drift removal (flat) and fitted amplitude scaling. When measured across the whole frame without hardcoded coordinate boxes or drift subtraction, the correlation over **frames 0-239 is r \= \+0.7999 (vertical)** and **r \= \-0.7162 (horizontal), leaving 36% to 49% of the step variance unexplained**.  
+4. Historical Formula Verification Is Not Video Provenance The third-party post cites external After Effects CS5.5 and CS6 text outputs uploaded between December 4 and December 6, 2026 (after my December 1 baseline). As Mick West's own December 13 CHANGES.md explicitly confirms, After Effects CC 12.2.1 (January 2014\) still has not been executed ("a run of CC 12.2.1 is still open"). More importantly, confirming that older After Effects builds evaluate the same legacy noise arithmetic does not establish video provenance: it cannot date a 2016/2019 YouTube re-encode (SHA-256: f11499cc30c23b6ab3cc3284bf601597c16f243e828b55d93a039fbecc07d251) to before June 2014 (as West's own repository documents, **UseBuggyWiggleMath** remained accessible in later versions), nor can it distinguish genuine physical footage from synthetic CGI.
+
+&nbsp;
+
+&nbsp;
+
 ### 3\. Tony Adams (x: @adams\_at\_mh370) claim:
 
 &nbsp;
