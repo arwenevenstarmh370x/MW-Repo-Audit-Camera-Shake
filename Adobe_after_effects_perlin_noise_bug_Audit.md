@@ -3,7 +3,7 @@
 **Purpose:** Some people describe the pre-2014 After Effects Perlin noise bug as Adobe reading a signed gradient lookup table as unsigned integers (uint8/uint32), or as Adobe flipping negative gradient slopes to positive. This report checks that claim against Adobe's own announcement and the 2014 community discussions. It explains what the public record proves and what it does not.
 
 **Compiled:** 2026-12-16
-**Scope:** Adobe's own publications, Adobe's community forum, and contemporaneous (2014) motion-design community discussions. Mick West's GitHub repositories, and third-party summaries of them, were deliberately excluded and were not consulted.
+**Scope:** Adobe's own publications, Adobe's community forum, and contemporaneous (2014) motion-design community discussions. 
 
 ## 1. Conclusion
 
