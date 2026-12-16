@@ -1,8 +1,7 @@
 # The After Effects Perlin Noise Bug (Fixed in CC 2014 / 13.0) Was Not an "Unsigned Integer" or "Flipped Slope" Bug
 
 **Compiled:** 2026-12-16
-**Scope:** Adobe's official announcements, Adobe's community forum, contemporaneous (2014) motion-design community discussions, and mathematical/numerical validation. Mick West's GitHub repositories, and third-party summaries of them, were excluded and not consulted.
-
+**Scope:** Adobe's official announcements, Adobe's community forum, contemporaneous (2014) motion-design community discussions, and mathematical/numerical validation.
 ---
 
 ## Part I: Evidence Report
