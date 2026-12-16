@@ -412,3 +412,42 @@ Warren’s Critique Misses the point of a Cleanroom Audit on Every Count:
 4. **Unverified Side-by-Side Videos Have Zero Forensic Chain of Custody:** Posting a compressed side-by-side clip with no `SHA-256` verification proves nothing. I will not adopt your pre-determined assumption that the video is entirely VFX, simply because you want to confirm the video is VFX. Excluding 55% of the video to save a hypothesis isn't science.
 
 &nbsp;
+
+### 5\. Claim by MonkeeSage (x: @MonkeeSage) claim:
+
+```
+You claim Mick's wiggle() code is fake/altered but he specifies the exact binary files, their Adobe-signed checksums, the raw machine code dumps from the signed binary files, the translation from the dumped assembly to cpp and python, and the extracted tables from Adobe.
+Can you point out which precise parts of these you think are fake or altered in the REVERSE_ENGINEERING.md document here?
+Your document says the "entire 2014 wiggle() wrapper" was never run, but that's only true for CC 12.2.1. The actual function was run directly in CS6 and CS5.5, which have the same noise, and results matched.
+It says Mick forced an assumption of unsigned conversion, but it's literally read from the code, and you bot even says it's there and calls it the "legacy noise table" instead of something Mick made up. It *was* the "standard wiggle()" at the time.
+It says "old wiggle()" gave identical X and Y on Scale, but forum posts from 2013 show that is incorrect: https://creativecow.net/forums/thread/lock-scale-within-an-expression/
+It says dropped frames, 24 fps and frame shifts were combined to reach 0.99/0.94, but that is wrong. Just correcting for slow drift on each wiggle gives 0.98/0.91.
+Adobe didn't publish details on the bug, afaik, but that doesn't change what the code does.
+You quote the machine code that shows the behavior.
+https://github.com/arwenevenstarmh370x/MW-Repo-Audit-Camera-Shake/blob/main/MW_after_effects_wiggle_Reverse_Engineering_Deception.md#12-the-machine-code-and-python-implementation
+addl writes the 32-bit register %ecx and that sets the upper half of the 64-bit register %rcx to zero.
+cvtsi2sd converts all 64 bits of %rcx.
+That's an unsigned 32-bit conversion... -1 turns itno the largest unsigned 32-bit integer (~4.2 billion). Doesn't happen at lookup, it happens when the table is built.
+If you think the machine code disassembly is wrong, you can download the installer and disassemble BEE.dylib at 0xcf123 and show what it does instead.
+Wow @WSAdvisor_ is quite insecure about their understanding of the code behind unsigned 32-bit int conversion in the wiggle() table construction. When I didn't take the red herring about whether Adobe ever announced the details of the bug and instead looked the code itself, they blocked me.
+Of course, they first posted a confused reply about values at 10^9 (the code actually scales each gradient to length 1), and misunderstanding that wiggle() moves on the time axis and the other two are fixed (meaning they don't cancel and bias moves negative past the middle of a noise cell, which matches what Edelen saw)."
+```
+
+### 
+
+### Technical Response to MonkeeSage (x: @MonkeeSage)
+
+&nbsp;
+
+Disassembly and CS5.5 / CS6 Arguments Have No Impact on my Independent Audit
+
+This critic argued that because x86-64 addl zero-extends %ecx into %rcx before cvtsi2sd (producing an unsigned 32-bit integer conversion prior to unit-vector normalization) and because third-party readers ran verify\_wiggle.jsx in older CS5.5 and CS6 builds on December 4-6, 2026, my audit's critique of MickWest/MH370x-Camera-Shake is invalid. This mischaracterizes the audit and overlooks four core points already documented in my repository and confirmed in West's own December 13, 2026 changelog:
+
+1. **No Claim of Forged Binary Checksums**&nbsp;  
+   * My audit explicitly quotes the addl and cvtsi2sd instructions and explains unit-vector normalization (Section 1.2 of MW\_after\_effects\_wiggle\_Reverse\_Engineering\_Deception.md). The issue is not that Adobe's installer hashes were forged; it is that standard After Effects wiggle() stalled at r \= 0.57 / 0.70, and toggling the legacy uint32 conversion across 150,000+ search candidates flipped a weak mirror-image curve (-0.558 / \+0.672) into \+0.976 / \-0.912 by injecting a built-in 0.61 px 12 Hz odd-even Nyquist carrier step.  
+2. **CC 12.2.1 (January 2014\) Remains Unexecuted and Unverified by Independent Humans As the critic concedes**, **After Effects CC 12.2.1 (the January 2014 release disassembled in the repository) has still never been executed** (West's December 13 CHANGES.md: "a run of CC 12.2.1 is still open"). The CS5.5 and CS6 text logs were submitted by third-party X users after my December 1 baseline, and West's own changelog explicitly notes: "We did not check the reader's version or system, and a file cannot show which program made it."  
+3. **Even 0.98 / 0.91 Relies on Scene-Locked Coordinate Boxes, Drift Removal, and 10-Second Windowing Reproducing 0.98 / 0.91 on frames 0-239 still depends on measure\_shake.py's hardcoded 1280x720 wing/nose pixel boxes, quadratic drift subtraction (flat), fitted amplitudes, and selection across 150,000+ combinations in the opening 10 seconds**. Unfiltered whole-frame measurement drops to \+0.800 / \-0.716 in frames 0-239, collapses to \+0.157 / \-0.076 across the full 3,282-frame file, and leaves 74% to 93% of frame-to-frame motion variance unexplained even on frames 0-1,488 at 24 fps.  
+4. **Legacy Math Does Not Date the Video or Prove Synthetic Origin**&nbsp;  
+   * As West's own repository documents, UseBuggyWiggleMath remained accessible in After Effects debug settings through February 2021 (v17.6), neighboring property numbers fit nearly as well, and confirming an LCG/smoothstep formula neither dates a 2016/2019 YouTube re-encode (SHA-256: f11499cc30c23b6ab3cc3284bf601597c16f243e828b55d93a039fbecc07d251) nor distinguishes genuine physical footage from CGI.
+
+&nbsp;
